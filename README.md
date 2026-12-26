@@ -32,6 +32,21 @@ duplicating them.
 The library is new and still taking shape. If there is a Unicode algorithm you would like to see
 here, please open an issue!
 
+## Algorithms
+
+All algorithms work on `String.Slice` and live in the `Unicode` namespace.
+
+| Algorithm | Specification | Lean API |
+| --- | --- | --- |
+| Full case mapping | Default Case Algorithms, Unicode Standard §3.13 | `toLowercase`, `toUppercase`, `toTitlecase`, `toCasefold` |
+| Grapheme clusters | UAX #29, *Unicode Text Segmentation* | `graphemeClusters`, `splitGraphemeCluster?` |
+| Word boundaries | UAX #29, *Unicode Text Segmentation* | `wordSegments` |
+| Sentence boundaries | UAX #29, *Unicode Text Segmentation* | `sentenceSegments` |
+| Normalization (NFD, NFC, NFKD, NFKC) | UAX #15, *Unicode Normalization Forms* | `normalize`, `toNFD`, `toNFC`, `toNFKD`, `toNFKC`, `isNormalized`, `quickCheck` |
+
+The case mapping functions take an optional `CasingLanguage` for the language-sensitive mappings
+of Lithuanian, Turkish and Azeri.
+
 ## Properties
 
 UnicodeExtra adds the following character properties to those of UnicodeBasic. Each one is read
@@ -50,9 +65,9 @@ from the Unicode Character Database by `util/MakeTables` and stored as a range c
 | `NFKC_Quick_Check` | `DerivedNormalizationProps.txt` | internal | Normalization |
 | Primary composites | `UnicodeData.txt`, `DerivedNormalizationProps.txt` | internal | Normalization |
 
-Primary composites are not a property of a single character: the table maps each pair of
-characters to the character whose canonical decomposition it is, leaving out the characters with
-`Full_Composition_Exclusion`.
+Primary composites are not a UCD property. The table lists the characters that have a canonical
+decomposition mapping and are not excluded by `Full_Composition_Exclusion`. Normalization pairs
+each one with its decomposition to compose characters.
 
 ## Installation
 
