@@ -32,6 +32,28 @@ duplicating them.
 The library is new and still taking shape. If there is a Unicode algorithm you would like to see
 here, please open an issue!
 
+## Properties
+
+UnicodeExtra adds the following character properties to those of UnicodeBasic. Each one is read
+from the Unicode Character Database by `util/MakeTables` and stored as a range compressed table in
+`data/`.
+
+| Property | Source | Lean API | Used by |
+| --- | --- | --- | --- |
+| `Extended_Pictographic` | `emoji/emoji-data.txt` | `Unicode.isExtendedPictographic` | Grapheme clusters |
+| `Grapheme_Cluster_Break` | `auxiliary/GraphemeBreakProperty.txt` | `Unicode.getGraphemeClusterBreak` | Grapheme clusters |
+| `Indic_Conjunct_Break` | `DerivedCoreProperties.txt` | `Unicode.getIndicConjunctBreak` | Grapheme clusters |
+| `Word_Break` | `auxiliary/WordBreakProperty.txt` | `Unicode.getWordBreak` | Word boundaries |
+| `Sentence_Break` | `auxiliary/SentenceBreakProperty.txt` | `Unicode.getSentenceBreak` | Sentence boundaries |
+| `Soft_Dotted` | `PropList.txt` | internal | Case mapping |
+| `NFC_Quick_Check` | `DerivedNormalizationProps.txt` | internal | Normalization |
+| `NFKC_Quick_Check` | `DerivedNormalizationProps.txt` | internal | Normalization |
+| Primary composites | `UnicodeData.txt`, `DerivedNormalizationProps.txt` | internal | Normalization |
+
+Primary composites are not a property of a single character: the table maps each pair of
+characters to the character whose canonical decomposition it is, leaving out the characters with
+`Full_Composition_Exclusion`.
+
 ## Installation
 
 Add the following dependency to your project's `lakefile.toml`:
