@@ -96,18 +96,6 @@ where
   table : Thunk <| Array (UInt32 × UInt32 × IndicConjunctBreak) :=
     parseDataTable str fun _ _ x => IndicConjunctBreak.ofAbbrev! x[0]!
 
-/-- Check if code point is soft dotted using lookup table
-
-  Unicode property: `Soft_Dotted` -/
-public def lookupSoftDotted (c : UInt32) : Bool :=
-  let table := table.get
-  if c < table[0]!.1 then false else
-    match table[find c (fun i => table[i]!.1) 0 table.size.toUSize]! with
-    | (_, v) => c ≤ v
-where
-  str : String := include_str "../data/Soft_Dotted.txt"
-  table : Thunk <| Array (UInt32 × UInt32) := parsePropTable str
-
 /-- Get sentence break property using lookup table
 
   Unicode property: `Sentence_Break` -/

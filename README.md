@@ -60,7 +60,6 @@ from the Unicode Character Database by `util/MakeTables` and stored as a range c
 | `Indic_Conjunct_Break` | `DerivedCoreProperties.txt` | `Unicode.getIndicConjunctBreak` | Grapheme clusters |
 | `Word_Break` | `auxiliary/WordBreakProperty.txt` | `Unicode.getWordBreak` | Word boundaries |
 | `Sentence_Break` | `auxiliary/SentenceBreakProperty.txt` | `Unicode.getSentenceBreak` | Sentence boundaries |
-| `Soft_Dotted` | `PropList.txt` | internal | Case mapping |
 | `NFC_Quick_Check` | `DerivedNormalizationProps.txt` | internal | Normalization |
 | `NFKC_Quick_Check` | `DerivedNormalizationProps.txt` | internal | Normalization |
 | Primary composites | `UnicodeData.txt`, `DerivedNormalizationProps.txt` | internal | Normalization |

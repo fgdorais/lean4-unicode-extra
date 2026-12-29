@@ -80,9 +80,6 @@ def mkIndicConjunctBreak : IO (Array (UInt32 × UInt32 × String)) := do
     if row[1]! == "InCB" then some row[2]!.toString else none
   return compressData t
 
-def mkSoftDotted : IO (Array (UInt32 × UInt32)) :=
-  compressProp <$> readBinaryProp "PropList.txt" "Soft_Dotted"
-
 /-- `Upper` and `Lower` are both stored as `lc`: the library tells them apart with UnicodeBasic's
   `isUppercase` and `isTitlecaseLetter`, which this checks. -/
 def mkSentenceBreak : IO (Array (UInt32 × UInt32 × String)) := do
@@ -202,7 +199,6 @@ def main (args : List String) : IO UInt32 := do
     "NFKC_Quick_Check",
     "Primary_Composite",
     "Sentence_Break",
-    "Soft_Dotted",
     "Word_Break"]
   IO.FS.createDirAll (".."/"data")
   for arg in args do
@@ -214,7 +210,6 @@ def main (args : List String) : IO UInt32 := do
     | "NFKC_Quick_Check" => writeData arg (← mkNFKCQuickCheck)
     | "Primary_Composite" => writeProp arg (← mkPrimaryComposite)
     | "Sentence_Break" => writeData arg (← mkSentenceBreak)
-    | "Soft_Dotted" => writeProp arg (← mkSoftDotted)
     | "Word_Break" => writeData arg (← mkWordBreak)
     | _ =>
       IO.eprintln s!"Unknown table {arg}"

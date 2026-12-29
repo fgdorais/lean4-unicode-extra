@@ -53,9 +53,6 @@ public def CasingLanguage.isTurkic : CasingLanguage → Bool
   | .turkish | .azeri => true
   | _ => false
 
-/-- Check if a character has the `Soft_Dotted` property -/
-private def isSoftDotted (c : Char) : Bool := lookupSoftDotted c.val
-
 /-- Check if a character has canonical combining class 0 or 230 (Above) -/
 private def isStarterOrAbove (c : Char) : Bool :=
   match getCanonicalCombiningClass c with
