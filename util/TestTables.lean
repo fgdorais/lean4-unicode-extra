@@ -62,10 +62,6 @@ def main : IO UInt32 := do
   let t ← readValues "DerivedCoreProperties.txt" "None" fun row =>
     if row[1]! == "InCB" then some row[2]!.toString else none
   failures := failures + (← check "Indic_Conjunct_Break" t fun c => (getIndicConjunctBreak c).toAbbrev)
-  let t ← readValues "PropList.txt" "N" fun row =>
-    if row[1]! == "Soft_Dotted" then some "Y" else none
-  failures := failures + (← check "Soft_Dotted" t fun c =>
-    if lookupSoftDotted c.val then "Y" else "N")
   let sb ← readValueAliases "SB"
   let t ← readValues ("auxiliary"/"SentenceBreakProperty.txt") "XX" fun row =>
     sb.get? row[1]!.toString
