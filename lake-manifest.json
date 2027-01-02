@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "e70ed8eab06b2d5ca768b2a72ae1ae98cbef401b",
+   "rev": "99e7bd77924b87e0ac59e4c6b9c0b0a384f564a6",
    "name": "UnicodeBasic",
    "manifestFile": "lake-manifest.json",
    "inputRev": "nightly-testing",
